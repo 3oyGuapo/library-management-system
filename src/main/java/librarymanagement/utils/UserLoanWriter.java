@@ -15,6 +15,7 @@ public class UserLoanWriter {
         try {
             File file = new File(filepath);
             FileWriter fileWriter = new FileWriter(file);
+            FileWriter fileWriter2 = new FileWriter(file, true);
 
             CSVWriter writer = new CSVWriter(fileWriter);
 

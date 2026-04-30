@@ -14,7 +14,8 @@ public class LibrarySystem {
     private User user;
     private boolean userExit;
     private String book_file = "books_data.csv";
-    private String save_path = "data/loaned_books.csv";
+    private String save_path = "data/";
+    private String save_path_filename = "loaned_books.csv";
 
     public LibrarySystem(User user) {
         loadBookIntoList();
@@ -118,7 +119,6 @@ public class LibrarySystem {
     }
 
     private void saveUserLoanedBooks() {
-
-        UserLoanWriter.writeLoanedBookToCSV(save_path, user, user.getLoanedBooks());
+        UserLoanWriter.writeLoanedBookToCSV(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_filename, user, user.getLoanedBooks());
     }
 }
