@@ -59,10 +59,18 @@ public class LibrarySystem {
     }
 
     public void viewLoanedBooks() {
+        //Index represent the id in loaned book
+        int index = 1;
         for (Book book : user.getLoanedBooks()) {
-            System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+            System.out.println("ID: " + index + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
             scanner.nextLine();
         }
+    }
+
+    public void returnLoanedBook(int index) {
+        //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
+        user.getLoanedBooksElement(index).setLoaned(false);
+        user.removeLoanedBook(index);
     }
 
     public void pauseNextLine() {

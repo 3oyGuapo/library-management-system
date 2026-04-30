@@ -10,7 +10,7 @@ public class BookList {
     }
 
     public Book getBookListElement(int index) {
-        return this.bookList.get(index);
+        return this.bookList.get(index - 1);
     }
 
     public ArrayList<Book> getBookList() {

@@ -16,10 +16,14 @@ public class User extends Account {
     }
 
     public Book getLoanedBooksElement(int index) {
-        return this.loanedBooks.get(index);
+        return this.loanedBooks.get(index - 1);
     }
 
     public void addLoanedBook(Book book) {
         this.loanedBooks.add(book);
+    }
+
+    public void removeLoanedBook(int index) {
+        this.loanedBooks.remove(index - 1);
     }
 }
