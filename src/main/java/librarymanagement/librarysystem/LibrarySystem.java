@@ -41,13 +41,20 @@ public class LibrarySystem {
         BookReader.readCSV(book_file, bookList);
 
         for (Book book : bookList.getBookList()) {
-            System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
-            scanner.nextLine();
+            //Only show book that is not loaned by a user
+            if (!book.isLoaned()) {
+                System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+                scanner.nextLine();
+            }
+
         }
     }
 
     public void loanBook(int bookId) {
+        //Add this book from the bookList to user's loaned book list
         user.addLoanedBook(bookList.getBookListElement(bookId));
+        //Mark as true to represent loaned and will not be shown when view available books
+        bookList.getBookListElement(bookId).setLoaned(true);
     }
 
     public void pauseNextLine() {
