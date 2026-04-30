@@ -14,6 +14,7 @@ public class LibrarySystem {
     boolean userExit;
 
     public LibrarySystem(User user) {
+        loadBookIntoList();
         this.scanner = new Scanner(java.lang.System.in);
         this.user = user;
         userExit = false;
@@ -51,10 +52,16 @@ public class LibrarySystem {
         return scanner.nextLine();
     }
 
-    public void viewAllAvailableBooks() {
+    private void loadBookIntoList() {
         String book_file = "books_data.csv";
         bookList = new BookList();
         BookReader.readCSV(book_file, bookList);
+    }
+
+    public void viewAllAvailableBooks() {
+        /*String book_file = "books_data.csv";
+        bookList = new BookList();
+        BookReader.readCSV(book_file, bookList);*/
 
         for (Book book : bookList.getBookList()) {
             //Only show book that is not loaned by a user
