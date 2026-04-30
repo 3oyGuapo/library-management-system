@@ -25,7 +25,7 @@ public class LibrarySystem {
 
         while (!userExit) {
             showSystemOptions();
-            System.out.println("Please enter your option by typing 1-4.");
+            System.out.println("Please enter your option by typing 1-5.");
             String userInput = receiveInput();
 
             switch (userInput) {
@@ -47,6 +47,8 @@ public class LibrarySystem {
                 default: System.out.println("Invalid input! Please type number 1-5 only with no space or anything else!");
 
             }
+
+            System.out.println();
         }
     }
 
@@ -73,10 +75,11 @@ public class LibrarySystem {
             //Only show book that is not loaned by a user
             if (!book.isLoaned()) {
                 System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
-                //scanner.nextLine();
             }
 
         }
+        System.out.println("Press enter to finish view");
+        scanner.nextLine();
     }
 
     private void loanBook(int bookId) {
@@ -89,7 +92,7 @@ public class LibrarySystem {
     private void viewLoanedBooks() {
         //Index represent the id in loaned book
         int index = 1;
-        if (user.getLoanedBooks() != null || user.getLoanedBooks().isEmpty()) {
+        if (user.getLoanedBooks() != null || !user.getLoanedBooks().isEmpty()) {
             for (Book book : user.getLoanedBooks()) {
                 System.out.println("ID: " + index + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
                 scanner.nextLine();
@@ -99,9 +102,12 @@ public class LibrarySystem {
     }
 
     private void returnLoanedBook(int index) {
-        //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
-        user.getLoanedBooksElement(index).setLoaned(false);
-        user.removeLoanedBook(index);
+        if (user.getLoanedBooks() != null || !user.getLoanedBooks().isEmpty()) {
+            //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
+            user.getLoanedBooksElement(index).setLoaned(false);
+            user.removeLoanedBook(index);
+        }
+
     }
 
     private void pauseNextLine() {
