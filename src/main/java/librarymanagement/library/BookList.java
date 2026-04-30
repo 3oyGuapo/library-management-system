@@ -10,14 +10,14 @@ public class BookList {
     }
 
     public Book getBookListElement(int index) {
-        return bookList.get(index);
+        return this.bookList.get(index);
     }
 
     public ArrayList<Book> getBookList() {
-        return bookList;
+        return this.bookList;
     }
 
     public void setBookList(Book book) {
-        bookList.add(book);
+        this.bookList.add(book);
     }
 }

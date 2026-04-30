@@ -15,8 +15,7 @@ public class App
         Scanner scanner = new Scanner(System.in);
 
         for (Book book : bookList.getBookList()) {
-            System.out.println(book.getId() + " " + book.getTitle() + " " + book.getAuthor() + " " + book.getGenre() + " " + book.getSubGenre() + " " + book.getPublisher());
-            System.out.println();
+            System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
             scanner.nextLine();
         }
     }
