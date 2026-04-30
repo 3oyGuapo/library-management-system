@@ -19,7 +19,7 @@ public class User extends Account {
         return this.loanedBooks.get(index);
     }
 
-    public void setLoanedBooks(Book book) {
+    public void addLoanedBook(Book book) {
         this.loanedBooks.add(book);
     }
 }

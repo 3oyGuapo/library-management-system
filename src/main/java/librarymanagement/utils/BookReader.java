@@ -24,10 +24,10 @@ public class BookReader {
                 bookList.setBookList(book);
 
                 /*for (String line : nextLine) {
-                    System.out.println(line + " ");
+                    LibrarySystem.out.println(line + " ");
                     scanner.nextLine();
                 }
-                System.out.println();*/
+                LibrarySystem.out.println();*/
             }
         } catch (IOException e) {
             e.printStackTrace();

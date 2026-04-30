@@ -1,0 +1,48 @@
+package librarymanagement.librarysystem;
+
+import librarymanagement.library.Book;
+import librarymanagement.library.BookList;
+import librarymanagement.utils.BookReader;
+
+import java.util.Scanner;
+
+public class LibrarySystem {
+    private Scanner scanner;
+
+    public LibrarySystem() {
+        this.scanner = new Scanner(java.lang.System.in);
+    }
+
+    public void SystemFlow() {
+        showSystemOptions();
+
+        System.out.println("Please enter your option by typing 1-4.");
+        String userInput = receiveInput();
+    }
+
+    private void showSystemOptions() {
+        System.out.println("1: View current available books");
+        System.out.println("2. Loan a book");
+        System.out.println("3. Return a book");
+        System.out.println("4. Exit");
+    }
+
+    private String receiveInput() {
+        return scanner.nextLine();
+    }
+
+    public void viewAllAvailableBooks() {
+        String book_file = "books_data.csv";
+        BookList bookList = new BookList();
+        BookReader.readCSV(book_file, bookList);
+
+        for (Book book : bookList.getBookList()) {
+            System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+            scanner.nextLine();
+        }
+    }
+
+    public void pauseNextLine() {
+        scanner.nextLine();
+    }
+}
