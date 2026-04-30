@@ -59,7 +59,7 @@ public class Book {
     }
 
     public String getPublisher() {
-        return publisher;
+        return this.publisher;
     }
 
     public void setPublisher(String publisher) {
