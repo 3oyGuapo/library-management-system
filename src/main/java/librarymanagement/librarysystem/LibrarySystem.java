@@ -27,8 +27,9 @@ public class LibrarySystem {
     private void showSystemOptions() {
         System.out.println("1: View current available books");
         System.out.println("2. Loan a book");
-        System.out.println("3. Return a book");
-        System.out.println("4. Exit");
+        System.out.println("3. View loaned book(s)");
+        System.out.println("4. Return a book");
+        System.out.println("5. Exit");
     }
 
     private String receiveInput() {
@@ -55,6 +56,13 @@ public class LibrarySystem {
         user.addLoanedBook(bookList.getBookListElement(bookId));
         //Mark as true to represent loaned and will not be shown when view available books
         bookList.getBookListElement(bookId).setLoaned(true);
+    }
+
+    public void viewLoanedBooks() {
+        for (Book book : user.getLoanedBooks()) {
+            System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+            scanner.nextLine();
+        }
     }
 
     public void pauseNextLine() {
