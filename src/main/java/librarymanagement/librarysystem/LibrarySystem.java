@@ -39,7 +39,7 @@ public class LibrarySystem {
                     viewLoanedBooks();
                     break;
                 case "4":
-                    returnLoanedBook(Integer.parseInt(receiveInput()));
+                    returnLoanedBook();
                     break;
                 case "5":
                     userExit = true;
@@ -101,13 +101,15 @@ public class LibrarySystem {
 
     }
 
-    private void returnLoanedBook(int index) {
-        if (user.getLoanedBooks() != null || !user.getLoanedBooks().isEmpty()) {
+    private void returnLoanedBook() {
+        if (!user.getLoanedBooks().isEmpty() && user.getLoanedBooks() != null) {
+            int index = Integer.parseInt(receiveInput());
             //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
             user.getLoanedBooksElement(index).setLoaned(false);
             user.removeLoanedBook(index);
+        } else {
+            System.out.println("No loaned book(s). Please loan a book first to return");
         }
-
     }
 
     private void pauseNextLine() {
