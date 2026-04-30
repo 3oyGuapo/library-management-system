@@ -2,15 +2,19 @@ package librarymanagement.librarysystem;
 
 import librarymanagement.library.Book;
 import librarymanagement.library.BookList;
+import librarymanagement.member.User;
 import librarymanagement.utils.BookReader;
 
 import java.util.Scanner;
 
 public class LibrarySystem {
     private Scanner scanner;
+    BookList bookList;
+    User user;
 
-    public LibrarySystem() {
+    public LibrarySystem(User user) {
         this.scanner = new Scanner(java.lang.System.in);
+        this.user = user;
     }
 
     public void SystemFlow() {
@@ -33,13 +37,17 @@ public class LibrarySystem {
 
     public void viewAllAvailableBooks() {
         String book_file = "books_data.csv";
-        BookList bookList = new BookList();
+        bookList = new BookList();
         BookReader.readCSV(book_file, bookList);
 
         for (Book book : bookList.getBookList()) {
             System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
             scanner.nextLine();
         }
+    }
+
+    public void loanBook(int bookId) {
+        user.addLoanedBook(bookList.getBookListElement(bookId));
     }
 
     public void pauseNextLine() {
