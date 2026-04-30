@@ -59,10 +59,6 @@ public class LibrarySystem {
     }
 
     public void viewAllAvailableBooks() {
-        /*String book_file = "books_data.csv";
-        bookList = new BookList();
-        BookReader.readCSV(book_file, bookList);*/
-
         for (Book book : bookList.getBookList()) {
             //Only show book that is not loaned by a user
             if (!book.isLoaned()) {
