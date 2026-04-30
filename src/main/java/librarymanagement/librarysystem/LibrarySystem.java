@@ -11,17 +11,32 @@ public class LibrarySystem {
     private Scanner scanner;
     BookList bookList;
     User user;
+    boolean userExit;
 
     public LibrarySystem(User user) {
         this.scanner = new Scanner(java.lang.System.in);
         this.user = user;
+        userExit = false;
     }
 
-    public void SystemFlow() {
-        showSystemOptions();
 
-        System.out.println("Please enter your option by typing 1-4.");
-        String userInput = receiveInput();
+    public void systemFlow() {
+
+        while (!userExit) {
+            showSystemOptions();
+            System.out.println("Please enter your option by typing 1-4.");
+            String userInput = receiveInput();
+
+            switch (userInput) {
+                case "1": viewAllAvailableBooks();
+                case "2": loanBook(Integer.parseInt(receiveInput()));
+                case "3": viewLoanedBooks();
+                case "4": returnLoanedBook(Integer.parseInt(receiveInput()));
+                case "5": break;
+                default: System.out.println("Invalid input! Please type number 1-5 only with no space or anything else!");
+
+            }
+        }
     }
 
     private void showSystemOptions() {
