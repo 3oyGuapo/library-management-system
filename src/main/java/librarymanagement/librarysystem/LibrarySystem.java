@@ -9,9 +9,9 @@ import java.util.Scanner;
 
 public class LibrarySystem {
     private Scanner scanner;
-    BookList bookList;
-    User user;
-    boolean userExit;
+    private BookList bookList;
+    private User user;
+    private boolean userExit;
 
     public LibrarySystem(User user) {
         loadBookIntoList();
@@ -31,12 +31,16 @@ public class LibrarySystem {
             switch (userInput) {
                 case "1":
                     viewAllAvailableBooks();
+                    break;
                 case "2":
                     loanBook(Integer.parseInt(receiveInput()));
+                    break;
                 case "3":
                     viewLoanedBooks();
+                    break;
                 case "4":
                     returnLoanedBook(Integer.parseInt(receiveInput()));
+                    break;
                 case "5":
                     userExit = true;
                     break;
@@ -64,25 +68,25 @@ public class LibrarySystem {
         BookReader.readCSV(book_file, bookList);
     }
 
-    public void viewAllAvailableBooks() {
+    private void viewAllAvailableBooks() {
         for (Book book : bookList.getBookList()) {
             //Only show book that is not loaned by a user
             if (!book.isLoaned()) {
                 System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
-                scanner.nextLine();
+                //scanner.nextLine();
             }
 
         }
     }
 
-    public void loanBook(int bookId) {
+    private void loanBook(int bookId) {
         //Add this book from the bookList to user's loaned book list
         user.addLoanedBook(bookList.getBookListElement(bookId));
         //Mark as true to represent loaned and will not be shown when view available books
         bookList.getBookListElement(bookId).setLoaned(true);
     }
 
-    public void viewLoanedBooks() {
+    private void viewLoanedBooks() {
         //Index represent the id in loaned book
         int index = 1;
         if (user.getLoanedBooks() != null || user.getLoanedBooks().isEmpty()) {
@@ -94,13 +98,13 @@ public class LibrarySystem {
 
     }
 
-    public void returnLoanedBook(int index) {
+    private void returnLoanedBook(int index) {
         //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
         user.getLoanedBooksElement(index).setLoaned(false);
         user.removeLoanedBook(index);
     }
 
-    public void pauseNextLine() {
+    private void pauseNextLine() {
         scanner.nextLine();
     }
 }
