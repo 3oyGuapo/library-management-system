@@ -2,6 +2,8 @@ package librarymanagement;
 
 import librarymanagement.library.Book;
 import librarymanagement.library.BookList;
+import librarymanagement.librarysystem.LibrarySystem;
+import librarymanagement.member.User;
 import librarymanagement.utils.BookReader;
 import java.util.Scanner;
 
@@ -19,6 +21,8 @@ public class App
             System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
             scanner.nextLine();
         }*/
-
+        User user1 = new User(1, "Sam", "example@nology.com", "123");
+        LibrarySystem libSystem = new LibrarySystem(user1);
+        libSystem.systemFlow();
     }
 }
