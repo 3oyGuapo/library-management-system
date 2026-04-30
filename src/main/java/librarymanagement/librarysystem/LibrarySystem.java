@@ -29,11 +29,17 @@ public class LibrarySystem {
             String userInput = receiveInput();
 
             switch (userInput) {
-                case "1": viewAllAvailableBooks();
-                case "2": loanBook(Integer.parseInt(receiveInput()));
-                case "3": viewLoanedBooks();
-                case "4": returnLoanedBook(Integer.parseInt(receiveInput()));
-                case "5": break;
+                case "1":
+                    viewAllAvailableBooks();
+                case "2":
+                    loanBook(Integer.parseInt(receiveInput()));
+                case "3":
+                    viewLoanedBooks();
+                case "4":
+                    returnLoanedBook(Integer.parseInt(receiveInput()));
+                case "5":
+                    userExit = true;
+                    break;
                 default: System.out.println("Invalid input! Please type number 1-5 only with no space or anything else!");
 
             }
@@ -79,10 +85,13 @@ public class LibrarySystem {
     public void viewLoanedBooks() {
         //Index represent the id in loaned book
         int index = 1;
-        for (Book book : user.getLoanedBooks()) {
-            System.out.println("ID: " + index + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
-            scanner.nextLine();
+        if (user.getLoanedBooks() != null || user.getLoanedBooks().isEmpty()) {
+            for (Book book : user.getLoanedBooks()) {
+                System.out.println("ID: " + index + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+                scanner.nextLine();
+            }
         }
+
     }
 
     public void returnLoanedBook(int index) {
