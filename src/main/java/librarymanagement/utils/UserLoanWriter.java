@@ -11,7 +11,7 @@ import java.util.ArrayList;
 
 public class UserLoanWriter {
 
-    public void writeLoanedBookToCSV(String filepath, User user, ArrayList<Book> loanedList) {
+    public static void writeLoanedBookToCSV(String filepath, User user, ArrayList<Book> loanedList) {
         try {
             File file = new File(filepath);
             FileWriter fileWriter = new FileWriter(file);

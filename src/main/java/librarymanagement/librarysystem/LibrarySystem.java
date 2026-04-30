@@ -4,6 +4,7 @@ import librarymanagement.library.Book;
 import librarymanagement.library.BookList;
 import librarymanagement.member.User;
 import librarymanagement.utils.BookReader;
+import librarymanagement.utils.UserLoanWriter;
 
 import java.util.Scanner;
 
@@ -12,6 +13,8 @@ public class LibrarySystem {
     private BookList bookList;
     private User user;
     private boolean userExit;
+    private String book_file = "books_data.csv";
+    private String save_path = "data/loaned_books.csv";
 
     public LibrarySystem(User user) {
         loadBookIntoList();
@@ -34,6 +37,7 @@ public class LibrarySystem {
                     break;
                 case "2":
                     loanBook(Integer.parseInt(receiveInput()));
+                    saveUserLoanedBooks();
                     break;
                 case "3":
                     viewLoanedBooks();
@@ -43,6 +47,7 @@ public class LibrarySystem {
                     break;
                 case "5":
                     userExit = true;
+                    saveUserLoanedBooks();
                     break;
                 default: System.out.println("Invalid input! Please type number 1-5 only with no space or anything else!");
 
@@ -65,7 +70,7 @@ public class LibrarySystem {
     }
 
     private void loadBookIntoList() {
-        String book_file = "books_data.csv";
+        book_file = "books_data.csv";
         bookList = new BookList();
         BookReader.readCSV(book_file, bookList);
     }
@@ -112,7 +117,8 @@ public class LibrarySystem {
         }
     }
 
-    private void pauseNextLine() {
-        scanner.nextLine();
+    private void saveUserLoanedBooks() {
+
+        UserLoanWriter.writeLoanedBookToCSV(save_path, user, user.getLoanedBooks());
     }
 }
