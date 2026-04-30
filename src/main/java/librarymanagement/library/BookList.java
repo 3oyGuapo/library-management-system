@@ -9,8 +9,12 @@ public class BookList {
         bookList = new ArrayList<Book>();
     }
 
-    public Book getBookList(int index) {
+    public Book getBookListElement(int index) {
         return bookList.get(index);
+    }
+
+    public ArrayList<Book> getBookList() {
+        return bookList;
     }
 
     public void setBookList(Book book) {
