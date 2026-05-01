@@ -4,7 +4,7 @@ import librarymanagement.library.Book;
 import librarymanagement.library.BookList;
 import librarymanagement.member.User;
 import librarymanagement.utils.BookReader;
-import librarymanagement.utils.UserLoanWriter;
+import librarymanagement.utils.BookWriter;
 
 import java.util.Scanner;
 
@@ -13,9 +13,10 @@ public class LibrarySystem {
     private BookList bookList;
     private User user;
     private boolean userExit;
-    private String book_file = "books_data.csv";
+    private String book_data = "books_data.csv";
     private String save_path = "data/";
-    private String save_path_filename = "loaned_books.csv";
+    private String save_path_userName = "loaned_books.csv";
+    private String book_file = "data/books_data_status.csv";
 
     public LibrarySystem(User user) {
         loadBookIntoList();
@@ -71,9 +72,8 @@ public class LibrarySystem {
     }
 
     private void loadBookIntoList() {
-        book_file = "books_data.csv";
         bookList = new BookList();
-        BookReader.readCSV(book_file, bookList);
+        BookReader.readCSV(book_data, bookList);
     }
 
     private void viewAllAvailableBooks() {
@@ -119,6 +119,10 @@ public class LibrarySystem {
     }
 
     private void saveUserLoanedBooks() {
-        UserLoanWriter.writeLoanedBookToCSV(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_filename, user, user.getLoanedBooks());
+        BookWriter.writeLoanedBookToCSV(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_userName, user, user.getLoanedBooks());
+    }
+
+    private void saveBookData() {
+        BookWriter.writeBookDataToCSV(book_file, bookList, user);
     }
 }
