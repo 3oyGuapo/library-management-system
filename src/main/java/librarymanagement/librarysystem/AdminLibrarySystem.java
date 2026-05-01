@@ -4,6 +4,7 @@ import librarymanagement.library.Book;
 import librarymanagement.library.BookList;
 import librarymanagement.member.Admin;
 import librarymanagement.utils.BookReader;
+import librarymanagement.utils.BookWriter;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -29,7 +30,7 @@ public class AdminLibrarySystem {
 
         while (!adminExit) {
             showSystemOptions();
-            System.out.println("Please enter your option by typing 0-1.");
+            System.out.println("Please enter your option by typing 0-2.");
             String adminInput = receiveInput();
 
             switch (adminInput) {
@@ -39,6 +40,10 @@ public class AdminLibrarySystem {
                 case "1":
                     reportAllLoanedBooks();
                     break;
+                case "2":
+                    saveBookData();
+                    break;
+                default: System.out.println("Invalid input! Please type number 0-4 only with no space or anything else!");
             }
 
         }
@@ -46,6 +51,7 @@ public class AdminLibrarySystem {
 
     private void showSystemOptions() {
         System.out.println("1. Show loaned book's information");
+        System.out.println("2. Save book data");
         System.out.println("0. Exit system");
     }
 
@@ -73,5 +79,9 @@ public class AdminLibrarySystem {
         }
         System.out.println("Press enter to finish view");
         scanner.nextLine();
+    }
+
+    private void saveBookData() {
+        BookWriter.writeBookDataToCSV(book_file, bookList, admin);
     }
 }

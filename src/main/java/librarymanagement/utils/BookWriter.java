@@ -3,6 +3,7 @@ package librarymanagement.utils;
 import com.opencsv.CSVWriter;
 import librarymanagement.library.Book;
 import librarymanagement.library.BookList;
+import librarymanagement.member.Account;
 import librarymanagement.member.User;
 
 import java.io.File;
@@ -37,7 +38,7 @@ public class BookWriter {
 
     }
 
-    public static void writeBookDataToCSV(String filepath, BookList bookList, User user) {
+    public static void writeBookDataToCSV(String filepath, BookList bookList, Account account) {
         try {
             File file = new File(filepath);
             FileWriter fileWriter = new FileWriter(file);
