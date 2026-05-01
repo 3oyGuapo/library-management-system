@@ -42,6 +42,7 @@ public class LibrarySystem {
                     viewAllAvailableBooks();
                     break;
                 case "2":
+                    System.out.println("Please enter the book id you want to loan");
                     loanBook(Integer.parseInt(receiveInput()));
                     saveBookData();
                     saveUserLoanedBooks();
@@ -124,6 +125,8 @@ public class LibrarySystem {
     }
 
     private void returnLoanedBook() {
+        System.out.println("Please enter the id of loaned book you want to return: ");
+
         if (user.getLoanedBooks() != null && !user.getLoanedBooks().isEmpty()) {
             int index = Integer.parseInt(receiveInput());
             //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
