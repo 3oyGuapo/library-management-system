@@ -16,19 +16,18 @@ public class BookReader {
 
     public static void readCSV(String file, BookList bookList) {
         try (CSVReader csvReader = new CSVReader(new FileReader(file))) {
-            String[] nextLine;
-            nextLine = csvReader.readNext();
+            String[] nextLine = csvReader.readNext();
 
             while ((nextLine = csvReader.readNext()) != null) {
                 Book book = new Book(Integer.parseInt(nextLine[0]), nextLine[1], nextLine[2], nextLine[3], nextLine[4], nextLine[5]);
-                bookList.setBookList(book);
 
-                /*for (String line : nextLine) {
-                    LibrarySystem.out.println(line + " ");
-                    scanner.nextLine();
+                if (nextLine.length > 6) {
+                    book.setLoaned(Boolean.parseBoolean(nextLine[6]));
                 }
-                LibrarySystem.out.println();*/
+
+                bookList.setBookList(book);
             }
+
         } catch (IOException e) {
             e.printStackTrace();
         } catch (CsvValidationException e) {
