@@ -24,7 +24,7 @@ public class LibrarySystem {
 
     public LibrarySystem(User user) {
         loadBookIntoList();
-        this.scanner = new Scanner(java.lang.System.in);
+        this.scanner = new Scanner(System.in);
         this.user = user;
         userExit = false;
     }
