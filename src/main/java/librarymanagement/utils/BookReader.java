@@ -34,4 +34,21 @@ public class BookReader {
             e.printStackTrace();
         }
     }
+
+    public static void readUserLoanedBooks(String file, BookList bookList) {
+        try (CSVReader csvReader = new CSVReader(new FileReader(file))) {
+            String[] nextLine = csvReader.readNext();
+
+            while ((nextLine = csvReader.readNext()) != null) {
+                Book book = new Book(Integer.parseInt(nextLine[1]), nextLine[2], nextLine[3], nextLine[4], nextLine[5], nextLine[6]);
+
+                bookList.setBookList(book);
+            }
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        } catch (CsvValidationException e) {
+            e.printStackTrace();
+        }
+    }
 }
