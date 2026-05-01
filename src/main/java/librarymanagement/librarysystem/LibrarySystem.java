@@ -114,10 +114,18 @@ public class LibrarySystem {
 
     private void viewLoanedBooks() {
         //Index represent the id in loaned book
-        int index = 1;
+        int index = 0;
+
+        path = Path.of(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_userName);
+        if (Files.exists(path)) {
+            BookReader.readCSV(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_userName, user.getLoanedBooks());
+        } else {
+            System.out.println("No loaned books!");
+        }
+
         if (user.getLoanedBooks() != null || !user.getLoanedBooks().isEmpty()) {
             for (Book book : user.getLoanedBooks()) {
-                System.out.println("ID: " + index + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+                System.out.println("ID: " + index + 1 + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
                 scanner.nextLine();
             }
         }
