@@ -41,16 +41,15 @@ public class BookWriter {
         try {
             File file = new File(filepath);
             FileWriter fileWriter = new FileWriter(file);
-            FileWriter fileWriter2 = new FileWriter(file, true);
 
             CSVWriter writer = new CSVWriter(fileWriter);
 
             //Might need to show loaner in the future
-            String[] header = {"Book Id", "Title", "Author", "Genre", "SubGenre", "Publisher", "Loaned"};
+            String[] header = {"Book Id", "Title", "Author", "Genre", "SubGenre", "Publisher", "Loaned", "Loaned Count"};
             writer.writeNext(header);
 
             for (Book book: bookList.getBookList()) {
-                String[] line = {Integer.toString(book.getId()), book.getTitle(), book.getAuthor(), book.getGenre(), book.getSubGenre(), book.getPublisher(), Boolean.toString(book.isLoaned())};
+                String[] line = {Integer.toString(book.getId()), book.getTitle(), book.getAuthor(), book.getGenre(), book.getSubGenre(), book.getPublisher(), Boolean.toString(book.isLoaned()), Integer.toString(book.getLoanedCount())};
                 writer.writeNext(line);
             }
             writer.close();

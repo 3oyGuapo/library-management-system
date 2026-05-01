@@ -110,6 +110,7 @@ public class LibrarySystem {
         user.addLoanedBook(bookList.getBookListElement(bookId));
         //Mark as true to represent loaned and will not be shown when view available books
         bookList.getBookListElement(bookId).setLoaned(true);
+        bookList.getBookListElement(bookId).setLoanedCount(bookList.getBookListElement(bookId).getLoanedCount() + 1);
     }
 
     private void viewLoanedBooks() {

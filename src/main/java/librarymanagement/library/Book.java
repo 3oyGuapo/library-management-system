@@ -7,7 +7,8 @@ public class Book {
     private String genre;
     private String subGenre;
     private String publisher;
-    private boolean loaned = false;
+    private boolean loaned;
+    private int loanedCount;
 
     public Book(int id, String title, String author, String genre, String subGenre, String publisher) {
         setId(id);
@@ -16,6 +17,8 @@ public class Book {
         setGenre(genre);
         setSubGenre(subGenre);
         setPublisher(publisher);
+        setLoaned(false);
+        setLoanedCount(0);
     }
 
     public int getId() {
@@ -72,5 +75,13 @@ public class Book {
 
     public void setLoaned(boolean loaned) {
         this.loaned = loaned;
+    }
+
+    public int getLoanedCount() {
+        return loanedCount;
+    }
+
+    public void setLoanedCount(int loanedCount) {
+        this.loanedCount = loanedCount;
     }
 }

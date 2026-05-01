@@ -23,6 +23,7 @@ public class BookReader {
 
                 if (nextLine.length > 6) {
                     book.setLoaned(Boolean.parseBoolean(nextLine[6]));
+                    book.setLoanedCount(Integer.parseInt(nextLine[7]));
                 }
 
                 bookList.setBookList(book);
