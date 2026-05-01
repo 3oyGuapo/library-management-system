@@ -20,4 +20,8 @@ public class BookList {
     public void setBookList(Book book) {
         this.bookList.add(book);
     }
+
+    public void removeBookListElement(int index) {
+        this.bookList.remove(index);
+    }
 }

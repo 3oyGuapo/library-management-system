@@ -114,7 +114,7 @@ public class LibrarySystem {
 
     private void viewLoanedBooks() {
         //Index represent the id in loaned book
-        int index = 0;
+        int index;
 
         path = Path.of(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_userName);
         if (Files.exists(path)) {
@@ -123,9 +123,11 @@ public class LibrarySystem {
             System.out.println("No loaned books!");
         }
 
-        if (user.getLoanedBooks() != null || !user.getLoanedBooks().isEmpty()) {
-            for (Book book : user.getLoanedBooks()) {
-                System.out.println("ID: " + index + 1 + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
+        if (user.getLoanedBooks() != null && !user.getLoanedBooks().getBookList().isEmpty()) {
+            index = 0;
+            for (Book book : user.getLoanedBooks().getBookList()) {
+                index++;
+                System.out.println("ID: " + index + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher());
                 scanner.nextLine();
             }
         }
@@ -135,7 +137,7 @@ public class LibrarySystem {
     private void returnLoanedBook() {
         System.out.println("Please enter the id of loaned book you want to return: ");
 
-        if (user.getLoanedBooks() != null && !user.getLoanedBooks().isEmpty()) {
+        if (user.getLoanedBooks() != null && !user.getLoanedBooks().getBookList().isEmpty()) {
             int index = Integer.parseInt(receiveInput());
             //Set to false first then remove, otherwise unable to set to false after remove from the loaned list
             user.getLoanedBooksElement(index).setLoaned(false);
@@ -146,7 +148,7 @@ public class LibrarySystem {
     }
 
     private void saveUserLoanedBooks() {
-        BookWriter.writeLoanedBookToCSV(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_userName, user, user.getLoanedBooks());
+        BookWriter.writeLoanedBookToCSV(save_path + user.getUserId() + "_" + user.getUserName() + "_" + save_path_userName, user, user.getLoanedBooks().getBookList());
     }
 
     private void saveBookData() {
