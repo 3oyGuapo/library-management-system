@@ -6,6 +6,9 @@ import librarymanagement.member.User;
 import librarymanagement.utils.BookReader;
 import librarymanagement.utils.BookWriter;
 
+import java.io.File;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class LibrarySystem {
@@ -17,6 +20,7 @@ public class LibrarySystem {
     private String save_path = "data/";
     private String save_path_userName = "loaned_books.csv";
     private String book_file = "data/books_data_status.csv";
+    Path path;
 
     public LibrarySystem(User user) {
         loadBookIntoList();
@@ -39,6 +43,7 @@ public class LibrarySystem {
                     break;
                 case "2":
                     loanBook(Integer.parseInt(receiveInput()));
+                    saveBookData();
                     saveUserLoanedBooks();
                     break;
                 case "3":
@@ -46,9 +51,12 @@ public class LibrarySystem {
                     break;
                 case "4":
                     returnLoanedBook();
+                    saveBookData();
+                    saveUserLoanedBooks();
                     break;
                 case "5":
                     userExit = true;
+                    saveBookData();
                     saveUserLoanedBooks();
                     break;
                 default: System.out.println("Invalid input! Please type number 1-5 only with no space or anything else!");
@@ -73,7 +81,15 @@ public class LibrarySystem {
 
     private void loadBookIntoList() {
         bookList = new BookList();
-        BookReader.readCSV(book_data, bookList);
+        path = Path.of(book_file);
+
+        if (Files.exists(path)) {
+            BookReader.readCSV(book_file, bookList);
+        }
+        else {
+            BookReader.readCSV(book_data, bookList);
+        }
+
     }
 
     private void viewAllAvailableBooks() {

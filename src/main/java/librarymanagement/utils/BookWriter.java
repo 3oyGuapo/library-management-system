@@ -53,6 +53,7 @@ public class BookWriter {
                 String[] line = {Integer.toString(book.getId()), book.getTitle(), book.getAuthor(), book.getGenre(), book.getSubGenre(), book.getPublisher(), Boolean.toString(book.isLoaned())};
                 writer.writeNext(line);
             }
+            writer.close();
         }
         catch (IOException e) {
             e.printStackTrace();
