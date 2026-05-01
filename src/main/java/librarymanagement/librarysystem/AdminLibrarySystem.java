@@ -1,15 +1,25 @@
 package librarymanagement.librarysystem;
 
+import librarymanagement.library.Book;
+import librarymanagement.library.BookList;
 import librarymanagement.member.Admin;
+import librarymanagement.utils.BookReader;
 
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.Scanner;
 
 public class AdminLibrarySystem {
     Scanner scanner;
     Admin admin;
     boolean adminExit;
+    BookList bookList;
+    private String book_data = "books_data.csv";
+    private String book_file = "data/books_data_status.csv";
+    Path path;
 
     public AdminLibrarySystem(Admin admin) {
+        loadBook();
         this.scanner = new Scanner(System.in);
         this.admin = admin;
         this.adminExit = false;
@@ -27,7 +37,7 @@ public class AdminLibrarySystem {
                     adminExit = true;
                     break;
                 case "1":
-                    //Show all loaned book info
+                    reportAllLoanedBooks();
                     break;
             }
 
@@ -41,5 +51,27 @@ public class AdminLibrarySystem {
 
     private String receiveInput() {
         return scanner.nextLine();
+    }
+
+    private void loadBook() {
+        bookList = new BookList();
+        path = Path.of(book_file);
+
+        if (Files.exists(path)) {
+            BookReader.readCSV(book_file, bookList);
+        }
+        else {
+            BookReader.readCSV(book_data, bookList);
+        }
+    }
+
+    private void reportAllLoanedBooks() {
+        for (Book book: bookList.getBookList()) {
+            if (book.isLoaned()) {
+                System.out.println("ID: " + book.getId() + ", " + "Title: " + book.getTitle() + ", " + "Author: " + book.getAuthor() + ", " + "Genre: " + book.getGenre() + ", " + "Gub Genre: " + book.getSubGenre() + ", " + "Publisher: " + book.getPublisher() + ", " + "Loaned Count: " + book.getLoanedCount());
+            }
+        }
+        System.out.println("Press enter to finish view");
+        scanner.nextLine();
     }
 }

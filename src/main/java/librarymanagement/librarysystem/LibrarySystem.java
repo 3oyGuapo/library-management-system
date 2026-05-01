@@ -34,7 +34,7 @@ public class LibrarySystem {
 
         while (!userExit) {
             showSystemOptions();
-            System.out.println("Please enter your option by typing 1-5.");
+            System.out.println("Please enter your option by typing 0-4.");
             String userInput = receiveInput();
 
             switch (userInput) {
@@ -55,12 +55,12 @@ public class LibrarySystem {
                     saveBookData();
                     saveUserLoanedBooks();
                     break;
-                case "5":
+                case "0":
                     userExit = true;
                     saveBookData();
                     saveUserLoanedBooks();
                     break;
-                default: System.out.println("Invalid input! Please type number 1-5 only with no space or anything else!");
+                default: System.out.println("Invalid input! Please type number 0-4 only with no space or anything else!");
 
             }
 
